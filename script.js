@@ -1,16 +1,1 @@
-const menuToggle=document.getElementById("menuToggle");
-const nav=document.getElementById("nav");
-const year=document.getElementById("year");
-if(year)year.textContent=new Date().getFullYear();
-if(menuToggle&&nav){
- menuToggle.addEventListener("click",()=>{
-  const isOpen=nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(isOpen));
-  menuToggle.setAttribute("aria-label",isOpen?"Close menu":"Open menu");
- });
- nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded","false");
-  menuToggle.setAttribute("aria-label","Open menu");
- }));
-}
+const menuToggle=document.getElementById("menuToggle");const nav=document.getElementById("nav");const year=document.getElementById("year");const progress=document.getElementById("progress");if(year)year.textContent=new Date().getFullYear();if(menuToggle&&nav){menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation")}))}const updateProgress=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+"%"};window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
